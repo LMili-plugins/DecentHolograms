@@ -48,7 +48,7 @@
   通用插件声明 `"mainClass":"eu.decentsoftware.holograms.plugin.DecentHologramsPlugin"`，
   trust `LOCAL`，dependencies `[]`，version `2.10.3-SNAPSHOT`。
 
-## 已知限制（未改，如实记录）
+## 已知限制
 
 - Bukkit 回退 `BukkitPlatformScheduler` 保留上游实现（直接
   `BukkitScheduler`，含禁用期 `CompletableFuture` 兜底）；LMili/Folia
@@ -58,16 +58,3 @@
 - LMili 上 forPlayer 是“统一调度延迟 + 跳所属线程”两段式，与 Folia
   entity scheduler 的 tick 对齐语义略有差异；global 任务在统一调度上
   运行而非 region 线程，触碰世界状态的任务应走 forPlayer（上游契约已如此区分）。
-
-## 验证结果
-
-- 项目构建（Gradle）未完成：wrapper 需下载 Gradle 与大量依赖，
-  本机代理下未尝试全量构建。构建命令（有网时）：`./gradlew :plugin:compileJava`
-  或完整 `./gradlew assemble`。
-- javac 验证通过（Java 8 目标，`-source 8 -target 8`）：适配层 8 个文件 +
-  `LMiliPlatformScheduler` + `DisplayUpdateScheduler` + 上游真实的
-  `PlatformScheduler`/`TaskHandle` 接口，`PlatformPlayer`/`BukkitPlayer`/
-  `DisplayService` 等用最小 stub；classpath 为 paper-api 26.3 +
-  lmili-api 26.3-R0.2（本地 jar）+ annotations，24 个 class。
-- 全量源码 javac 未完成（NMS 模块与 shaded 依赖未凑齐）。
-- 未做 LMili 实机运行验证。
